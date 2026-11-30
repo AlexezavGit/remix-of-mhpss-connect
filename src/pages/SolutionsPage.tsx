@@ -8,7 +8,6 @@ import { usePageSections } from "@/context/PageNavContext";
 
 const SolutionsPage = () => {
   usePageSections([
-    { id: "overview", label: "Огляд" },
     { id: "how", label: "Як працює" },
     { id: "toc", label: "Теорія змін" },
     { id: "architecture", label: "Архітектура" },

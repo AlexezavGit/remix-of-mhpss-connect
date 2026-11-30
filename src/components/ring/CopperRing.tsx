@@ -6,7 +6,7 @@ import { LanguageToggle, ThemeToggle } from "@/components/Toggles";
 import { useTheme } from "@/theme/ThemeProvider";
 import logoLight from "@/assets/logos/feel-again-light.svg";
 import logoDark from "@/assets/logos/feel-again-dark.svg";
-import PageNav from "./PageNav";
+import QuickLogin from "./QuickLogin";
 import CylinderDial from "./CylinderDial";
 import TickScale from "./TickScale";
 
@@ -108,6 +108,7 @@ const CopperRing = () => {
           </div>
 
           <div className="order-2 md:order-3 flex items-center gap-1 shrink-0 h-[34px]">
+            <QuickLogin />
             <LanguageToggle />
             <ThemeToggle />
           </div>
@@ -116,12 +117,6 @@ const CopperRing = () => {
         {/* Notched ruler — unified separator */}
         <TickScale className="mt-0.5" />
 
-        {/* Row 2 — Local page nav (unified height ~30px, same font) */}
-        <div className="h-[30px] flex items-center min-w-0 overflow-hidden">
-          <PageNav />
-        </div>
-
-        <TickScale className="opacity-70" />
 
       </div>
     </motion.nav>

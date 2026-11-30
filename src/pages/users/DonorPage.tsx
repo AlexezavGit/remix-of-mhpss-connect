@@ -1,3 +1,4 @@
+import ScoringMatrix from "@/components/ScoringMatrix";
 import CabinetLayout from "@/components/users/CabinetLayout";
 
 const DonorPage = () => (
@@ -25,7 +26,9 @@ const DonorPage = () => (
     ]}
     submitLabel="Увійти як донор"
     note="Ми підключимо ваш ескроу до сендбоксу НБУ, налаштуємо KPI та передамо real-time дашборд під ваш бренд."
-  />
+  >
+    <ScoringMatrix />
+  </CabinetLayout>
 );
 
 export default DonorPage;

@@ -10,7 +10,6 @@ import { usePageSections } from "@/context/PageNavContext";
 
 const Index = () => {
   usePageSections([
-    { id: "hero", label: "Огляд" },
     { id: "why", label: "Чому" },
     { id: "problems", label: "Діагностика" },
     { id: "nexus", label: "HDP Nexus" },

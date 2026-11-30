@@ -2,7 +2,6 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import QuestMap from "@/components/users/QuestMap";
 import GoldenScenario from "@/components/GoldenScenario";
-import ScoringMatrix from "@/components/ScoringMatrix";
 import SiteFooter from "@/components/SiteFooter";
 import { usePageSections } from "@/context/PageNavContext";
 
@@ -14,11 +13,9 @@ const audiences = [
 
 const UsersPage = () => {
   usePageSections([
-    { id: "intro", label: "Огляд" },
     { id: "audiences", label: "Три аудиторії" },
     { id: "quest", label: "Квест-мапа" },
     { id: "scenario", label: "Шлях бенефіціара" },
-    { id: "scoring", label: "Оцінювання · Каскад" },
     { id: "cabinets", label: "Кабінети" },
   ]);
 
@@ -72,9 +69,6 @@ const UsersPage = () => {
         <GoldenScenario />
       </section>
 
-      <section id="scoring" className="scroll-mt-32">
-        <ScoringMatrix />
-      </section>
 
       {/* Cabinets shortcut */}
       <section id="cabinets" className="py-16 scroll-mt-32">

@@ -1,8 +1,9 @@
-import { ReactNode, useState } from "react";
+import { ReactNode, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { toast } from "@/hooks/use-toast";
 import SiteFooter from "@/components/SiteFooter";
+import { usePageSections } from "@/context/PageNavContext";
 
 export type CabinetField = {
   k: string;
@@ -24,6 +25,8 @@ type Props = {
   submitLabel: string;
   /** Optional footnote below form. */
   note?: ReactNode;
+  /** Extra role-specific blocks shown before the sign-in form. */
+  children?: ReactNode;
 };
 
 const toneMap = {
@@ -37,8 +40,18 @@ const toneMap = {
   },
 };
 
-const CabinetLayout = ({ tag, title, lead, tone, journey, fields, submitLabel, note }: Props) => {
+const CabinetLayout = ({ tag, title, lead, tone, journey, fields, submitLabel, note, children }: Props) => {
   const t = toneMap[tone];
+  usePageSections([
+    { id: "journey", label: "Маршрут" },
+    ...(children ? [{ id: "details", label: "Механіка" }] : []),
+    { id: "signin", label: "Вхід" },
+  ]);
+  useEffect(() => {
+    if (window.location.hash === "#signin") {
+      setTimeout(() => document.getElementById("signin")?.scrollIntoView({ behavior: "smooth" }), 400);
+    }
+  }, []);
   const [values, setValues] = useState<Record<string, string>>({});
 
   const submit = (e: React.FormEvent) => {
@@ -70,7 +83,7 @@ const CabinetLayout = ({ tag, title, lead, tone, journey, fields, submitLabel, n
       </section>
 
       <section className="py-6">
-        <div className="section-container grid lg:grid-cols-[1.15fr_1fr] gap-8">
+        <div id="journey" className="section-container scroll-mt-40 max-w-3xl">
           {/* Journey */}
           <div>
             <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-foreground/55 mb-3">
@@ -99,13 +112,19 @@ const CabinetLayout = ({ tag, title, lead, tone, journey, fields, submitLabel, n
               ))}
             </ol>
           </div>
+        </div>
+      </section>
 
-          {/* Sign in form */}
+      {children && <section id="details" className="scroll-mt-40">{children}</section>}
+
+      <section id="signin" className="py-12 scroll-mt-40">
+        <div className="section-container max-w-md">
+          {/* Sign in form — always last */}
           <motion.form
             onSubmit={submit}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className={`card-elevated p-6 md:p-7 h-fit border ${t.border} lg:sticky lg:top-56`}
+            className={`card-elevated p-6 md:p-7 h-fit border ${t.border}`}
           >
             <div className="flex items-center gap-2 mb-4">
               <span className={`w-2 h-2 rounded-full ${t.dot} animate-pulse`} />

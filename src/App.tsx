@@ -22,6 +22,7 @@ import CopperRing from "./components/ring/CopperRing";
 import PageCylinder from "./components/ring/PageCylinder";
 import PlaceholderDoc from "./pages/PlaceholderDoc";
 import PageMetrics from "./components/ring/PageMetrics";
+import SideRail from "./components/ring/SideRail";
 import QuestPaths from "./components/background/QuestPaths";
 import { PageNavProvider } from "./context/PageNavContext";
 
@@ -39,6 +40,7 @@ const App = () => (
               <QuestPaths />
               <CopperRing />
               <PageMetrics />
+              <SideRail />
               <PageCylinder>
                 {(location) => (
                   <>
