@@ -4,7 +4,8 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel,
 const CABINETS = [
   { to: "/users/beneficiary#signin", label: "Бенефіціар" },
   { to: "/users/provider#signin", label: "Фахівець" },
-  { to: "/users/donor#signin", label: "Донор / інвестор" },
+  { to: "/users/donor#signin", label: "Актор-патрон" },
+  { to: "/users/auditor#signin", label: "Публічний контроль" },
 ];
 
 /** Quick sign-in shortcut in the global ring: jumps straight to a cabinet's sign-in form. */

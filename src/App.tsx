@@ -14,6 +14,7 @@ import UsersPage from "./pages/UsersPage";
 import BeneficiaryPage from "./pages/users/BeneficiaryPage";
 import ProviderPage from "./pages/users/ProviderPage";
 import DonorPage from "./pages/users/DonorPage";
+import AuditorPage from "./pages/users/AuditorPage";
 import ConsortiumPage from "./pages/ConsortiumPage";
 import NotFound from "./pages/NotFound";
 import { I18nProvider } from "./i18n";
@@ -59,6 +60,7 @@ const App = () => (
                 <Route path="/users/beneficiary" element={<BeneficiaryPage />} />
                 <Route path="/users/provider" element={<ProviderPage />} />
                 <Route path="/users/donor" element={<DonorPage />} />
+                <Route path="/users/auditor" element={<AuditorPage />} />
                 {/* Legacy /login → /users */}
                 <Route path="/login" element={<Navigate to="/users" replace />} />
                 <Route path="/login-legacy" element={<LoginPage />} />

@@ -1,33 +1,45 @@
-import ScoringMatrix from "@/components/ScoringMatrix";
 import CabinetLayout from "@/components/users/CabinetLayout";
+import CabinetPreview from "@/components/visuals/CabinetPreview";
 
 const DonorPage = () => (
   <CabinetLayout
-    tag="03 · Донор / інвестор"
+    tag="03 · Актор-патрон"
     tone="gold"
     title="Кабінет джерела фінансування"
-    lead="Створення програм фінансування з тригерами за KPI, ескроу за протоколом, real-time impact dashboard і ESG/CSR звітність під ваш бренд."
+    lead="Портфель, ефективність, прогноз і рекомендація — щоб простежити ресурс до прийнятої послуги та виміряного результату."
     journey={[
-      { n: "01", t: "Створення програми фінансування", d: "Задаєте протокол, регіон, когорту та KPI. Смарт-контракт публікується у мережі." },
-      { n: "02", t: "Резервування ескроу", d: "ISO 20022 pain.001, зʼязка з конкретним протоколом та когортою." },
-      { n: "03", t: "Матчинг з виконавцями", d: "Ваша програма стає доступною фахівцям і бенефіціарам відповідного профілю." },
-      { n: "04", t: "Тригер за критерієм", d: "Напр. «30% оплати для ветеранів». Умови працюють, поки виконуються KPI." },
-      { n: "05", t: "Підтверджений outcome", d: "FHIR Observation → escrow release → camt.054 сетлмент з on-chain receipt." },
-      { n: "06", t: "Дашборд впливу в реальному часі", d: "Кожна сесія тегована «Funded by [Donor]». White-label ESG-панель." },
-      { n: "07", t: "ESG / CSR звіт", d: "Workforce Resilience, Reputation, Turnkey Infrastructure — готовий пакет." },
-      { n: "08", t: "Дофінансування наступних когорт", d: "Reverse Waterfall: попередні внески як валідація потреби для нових раундів." },
+      { n: "01", t: "Програма фінансування", d: "Когорта, протокол, бюджет, період і правила звітності до зобов’язання." },
+      { n: "02", t: "Резервування ресурсу", d: "Погоджений ескроу або інший ресурс із власником і межею використання." },
+      { n: "03", t: "Допустимі виконавці", d: "Перевірена компетенція, доступність і вільний вибір фахівця бенефіціаром." },
+      { n: "04", t: "Події та виключення", d: "Умови програми, пауза, спір і зміна маршруту мають окремі статуси." },
+      { n: "05", t: "Приймання і фінансовий дозвіл", d: "Прийнята послуга та її оплата не підмінюються клінічним результатом." },
+      { n: "06", t: "Портфельний дашборд", d: "Обсяг, етапи, відхилення та джерела без виставляння персональних даних." },
+      { n: "07", t: "Ефективність і прогноз", d: "Завершення, зміна симптомів і функціонування з однаковими знаменниками." },
+      { n: "08", t: "Рекомендація наступного рішення", d: "Продовжити, змінити, призупинити чи завершити фінансування з видимою підставою." },
     ]}
     fields={[
-      { k: "org", label: "Організація", required: true, placeholder: "e.g. USAID / ЕБРД / Метінвест Foundation" },
-      { k: "email", label: "Робочий email", type: "email", required: true },
-      { k: "amount", label: "Плановий обсяг, USD", type: "text", placeholder: "e.g. 500000" },
-      { k: "focus", label: "Пріоритет когорти", placeholder: "ветерани · медики · діти ВПО · frontline" },
+      { k: "org", label: "Організація", required: true, placeholder: "Назва вашої організації" },
+      { k: "email", label: "Робоча пошта", type: "email", required: true },
+      { k: "amount", label: "Плановий обсяг, USD", type: "text", placeholder: "наприклад, 500000" },
+      { k: "focus", label: "Пріоритет когорти", placeholder: "ветерани · медики · діти ВПО" },
       { k: "pw", label: "Пароль", type: "password", required: true },
     ]}
-    submitLabel="Увійти як донор"
-    note="Ми підключимо ваш ескроу до сендбоксу НБУ, налаштуємо KPI та передамо real-time дашборд під ваш бренд."
+    submitLabel="Увійти як патрон"
+    note="Підключення платіжного ресурсу, KPI та брендованої звітності потребує окремого погодження; форма не створює фінансового зобов’язання."
   >
-    <ScoringMatrix />
+    <CabinetPreview
+      question="Чи дійшли мої кошти туди, куди я їх дав?"
+      questionEn="Did my money reach its intended destination?"
+      resultUa="Результат: зв’язок програми, прийнятої послуги, розрахунку та результату без змішування цих станів."
+      resultEn="Result: a link between programme, accepted service, settlement and outcome without conflating those states."
+      recommendationUa="Наступне фінансування приймайте за ефективністю і прогалинами доказів, а не за кількістю показаних сеансів."
+      recommendationEn="Base the next funding decision on effectiveness and evidence gaps, not on the number of sessions displayed."
+      metrics={[
+        { ua: "Портфель", en: "Portfolio", noteUa: "Зарезервовано, прийнято, дозволено, зараховано та у спорі.", noteEn: "Reserved, accepted, authorised, settled and disputed." },
+        { ua: "Ефективність і прогноз", en: "Effectiveness and forecast", noteUa: "Однакові когорти, періоди, знаменники та сценарні допущення.", noteEn: "Consistent cohorts, periods, denominators and scenario assumptions." },
+        { ua: "Рекомендація", en: "Recommendation", noteUa: "Продовжити, змінити, призупинити чи завершити — з поясненою підставою.", noteEn: "Continue, change, pause or close, with an explained rationale." },
+      ]}
+    />
   </CabinetLayout>
 );
 
