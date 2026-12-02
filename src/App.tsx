@@ -22,6 +22,7 @@ import { ThemeProvider } from "./theme/ThemeProvider";
 import CopperRing from "./components/ring/CopperRing";
 import PageCylinder from "./components/ring/PageCylinder";
 import PlaceholderDoc from "./pages/PlaceholderDoc";
+import MethodologyPage from "./pages/MethodologyPage";
 import PageMetrics from "./components/ring/PageMetrics";
 import SideRail from "./components/ring/SideRail";
 import QuestPaths from "./components/background/QuestPaths";
@@ -69,6 +70,8 @@ const App = () => (
                 <Route path="/pager" element={<Navigate to="/demo" replace />} />
                 <Route path="/report" element={<Navigate to="/solutions" replace />} />
                 <Route path="/offer" element={<PlaceholderDoc kind="offer" />} />
+                <Route path="/methodology" element={<MethodologyPage />} />
+                <Route path="/docs/methodology" element={<Navigate to="/methodology" replace />} />
                 <Route path="/docs/:slug" element={<PlaceholderDoc kind="doc" />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>

@@ -91,7 +91,7 @@ const ConsortiumPage = () => {
       <section id="manifest" className="pt-16 pb-14 scroll-mt-32">
         <div className="section-container">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="max-w-3xl">
-            <span className="tag-gold mb-3">Консорціум · Відкрита коаліція</span>
+            <span className="tag-gold mb-3">Партнерам · Відкрита коаліція</span>
             <h1 className="text-4xl md:text-6xl font-display font-bold mt-4 mb-5 tracking-tight text-foreground">
               {t("cons.what.title") || "Що стоїть за Feel Again"}
             </h1>
@@ -111,9 +111,9 @@ const ConsortiumPage = () => {
       <section id="partners" className="py-16 bg-transparent scroll-mt-32">
         <div className="section-container">
           <div className="flex items-baseline justify-between mb-6">
-            <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground">Хто в консорціумі</h2>
+            <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground">Партнери та зони відповідальності</h2>
             <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-foreground/50">
-              {partners.length} партнерів · оновлено 07.2026
+              {partners.length} компетенцій · проєктні ролі
             </span>
           </div>
 

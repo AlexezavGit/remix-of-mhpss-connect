@@ -10,7 +10,7 @@ const sourceRows = [
   { name: "ActivityInfo", en: "ActivityInfo", purpose: "Звітність гуманітарних партнерів", purposeEn: "Humanitarian partner reporting", access: "Окреме підключення", accessEn: "Separate connection" },
   { name: "UN OCHA FTS", en: "UN OCHA FTS", purpose: "Фінансові потоки гуманітарного реагування", purposeEn: "Humanitarian funding flows", access: "Відкрите джерело", accessEn: "Open source" },
   { name: "HDX", en: "HDX", purpose: "Датовані гуманітарні набори даних", purposeEn: "Dated humanitarian datasets", access: "Відкрите джерело", accessEn: "Open source" },
-  { name: "WHO / World Bank", en: "WHO / World Bank", purpose: "Методологія потреби, DALY і програмного ефекту", purposeEn: "Need, DALY and programme-effect methods", access: "Публічні публікації", accessEn: "Public publications" },
+  { name: "ВООЗ / Світовий банк", en: "WHO / World Bank", purpose: "Методологія потреби, DALY і програмного ефекту", purposeEn: "Need, DALY and programme-effect methods", access: "Публічні публікації", accessEn: "Public publications" },
   { name: "Helsi", en: "Helsi", purpose: "Медична інформаційна система", purposeEn: "Medical information system", access: "Партнерська угода", accessEn: "Partner agreement" },
   { name: "Київстар", en: "Kyivstar", purpose: "Агреговані корпоративні сценарії", purposeEn: "Aggregated corporate scenarios", access: "Партнерська угода", accessEn: "Partner agreement" },
   { name: "FEEL Again · реєстр", en: "FEEL Again · registry", purpose: "Знеособлені події, верифікація й результати", purposeEn: "De-identified events, verification and outcomes", access: "Проєктний контур", accessEn: "Project environment" },
@@ -39,7 +39,7 @@ const DataStory = () => {
       >
         <div className="grid lg:grid-cols-[0.8fr_1.2fr] gap-6 items-center">
           <div>
-            <div className="font-mono text-4xl md:text-5xl text-[hsl(var(--coral))]">3,9M</div>
+            <div className="font-mono text-4xl md:text-5xl text-[hsl(var(--coral))]">{en ? "3.9M" : "3,9 млн"}</div>
             <div className="font-display font-bold text-foreground mt-2">{en ? "people with a specialised-support need" : "людей потребують спеціалізованої допомоги"}</div>
             <div className="text-xs text-muted-foreground mt-2">{en ? "WHO 2024 baseline · static value" : "Базовий рядок WHO 2024 · статичне значення"}</div>
           </div>

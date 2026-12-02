@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import EvidenceNote from "@/components/visuals/EvidenceNote";
 
 type Item = {
   name: string;
@@ -58,7 +59,7 @@ const ImpactFeasibilityMatrix = () => {
 
         <div className="grid lg:grid-cols-[1.4fr_1fr] gap-6">
           <div className="card-elevated p-6">
-            <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto">
+            <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" role="img" aria-label="Матриця 14 проєктів за оцінками впливу та здійсненності від 1 до 5">
               {/* quadrant fill */}
               <rect
                 x={xFor(3)}
@@ -117,6 +118,9 @@ const ImpactFeasibilityMatrix = () => {
                 </motion.g>
               ))}
             </svg>
+            <ul className="sr-only">
+              {items.map((item) => <li key={item.name}>{item.name}: вплив {item.impact} з 5, здійсненність {item.feasibility} з 5.</li>)}
+            </ul>
             {/* legend */}
             <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5">
               {Object.entries(layerColor).map(([k, c]) => (
@@ -148,6 +152,11 @@ const ImpactFeasibilityMatrix = () => {
             </div>
           </div>
         </div>
+        <EvidenceNote
+          source="Проєктна оцінка Feel Again"
+          method="Експертні бали впливу та здійсненності від 1 до 5; довжина й площа точок не кодують додаткові значення"
+          confidence="Суб’єктивна пріоритизація для обговорення, а не статистичний прогноз"
+        />
       </div>
     </section>
   );

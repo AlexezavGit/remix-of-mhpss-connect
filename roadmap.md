@@ -5,10 +5,10 @@
 - [x] Rotate page content when switching global menu sections.
 - [x] Verify mobile, intermediate and desktop navigation and page transitions.
 - [x] Content resort, remove 'Огляд', quick sign-in, left side rail, sign-in last on cabinets.
-- [ ] Add a tested visualization-selection algorithm with executive and expert reading layers.
-- [ ] Rebuild Data and Insights around the gap, cost of inaction, scenarios, MHEI and source statuses.
-- [ ] Rebuild Solutions around four buses, Train-for-Care, reverse waterfall, AAP and outcome KPIs.
-- [ ] Replace duplicated user journeys with one role-based lifecycle and add the auditor entry.
-- [ ] Give each cabinet a concise role-specific results preview and keep sign-in last.
-- [ ] Clarify partner and demo visuals, evidence states and the footer constellation map.
-- [ ] Verify Ukrainian checks, rule tests, desktop/mobile layouts and the main navigation flows.
+- [x] Add a tested visualization-selection algorithm with executive and expert reading layers.
+- [x] Rebuild Data and Insights around the gap, cost of inaction, scenarios, MHEI and source statuses.
+- [x] Rebuild Solutions around four buses, Train-for-Care, reverse waterfall, AAP and outcome KPIs.
+- [x] Replace duplicated user journeys with one role-based lifecycle and add the auditor entry.
+- [x] Give each cabinet a concise role-specific results preview and keep sign-in last.
+- [x] Clarify partner and demo visuals, evidence states and the footer constellation map.
+- [x] Verify Ukrainian checks, rule tests, desktop/mobile layouts and the main navigation flows.

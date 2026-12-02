@@ -6,6 +6,11 @@ const TITLES: Record<string, string> = {
   "donor-proposal": "Пропозиція для донора",
   "policy-brief": "Аналітична записка для КМУ",
   "strategy-map": "Стратегічна карта",
+  "white-book": "Біла книга · Дев’ять розривів",
+  "green-book": "Зелена книга · Ідеальний шторм",
+  "analytical-report": "Аналітичний звіт",
+  "narrative-report": "Наративний звіт",
+  "api": "Опис програмного інтерфейсу",
 };
 
 /** Placeholder page for documents whose text will be published later. */

@@ -5,6 +5,7 @@
 
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
+import ts from "typescript";
 
 const ROOT = process.cwd();
 const SCAN_DIRS = ["src/pages", "src/components"];
@@ -39,6 +40,7 @@ const ALLOW = new Set(
     "demo","email","tag","tags","hub","map","case","cases","scoring","fintech","clinical","digital","blended","finance","franchise","lite","recovery","rate","reverse","skin","game","regulatory","sandbox","proof","mechanics","required","canonical","donor","donors","proposal","policy","brief","logframe","opex","capex","saas","mvp","first","regional","military","national","export","sync","charter","overhead","fee","budgets","existing","replacing","paid","placement","stepped","care","paypal",
     "workforce","gap","prevalence","integration","accountability","economic","shadow","economy","embassy","theory","change","page","not","found","oops","impact","feasibility","practice","journey","beneficiary","payment","infrastructure","system","status","operational","uptime","region","central","north","version","build","today","need","coverage","name","role","country","license","amount","focus","scope","patient","pseudo","smart","contracts","measurereport","triple","verification","embassy","goal","goals","input","output","outcome","activity",
     "start","stop","on","off","in","out","up","a","an","the","of","to","by","is","or","and","for","with","from","as","at","be","not","no",
+    "mhei","aap","fts","hdx","train","helsi",
     "en","uk","ua","ru","anon","prov","real","time","xxxxx","health","england","roi","esg","csr","gps","crm","vc","vcs","w3c","spv",
   ].map((s) => s.toLowerCase())
 );
@@ -61,13 +63,32 @@ function walk(dir) {
 
 function pushCandidate(cands, text, index, src) {
   const line = src.slice(0, index).split("\n").length;
-  cands.push({ text, line });
+  cands.push({ text, line, index });
+}
+
+// English branches of explicit bilingual conditionals are translations, not
+// untranslated UI. The alternate branch must contain Cyrillic copy.
+function localizedEnglishRanges(src, file) {
+  const ast = ts.createSourceFile(file, src, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  const ranges = [];
+  const visit = (node) => {
+    if (ts.isConditionalExpression(node)) {
+      const yes = node.whenTrue.getText(ast);
+      const no = node.whenFalse.getText(ast);
+      if (!CYRILLIC.test(yes) && CYRILLIC.test(no)) ranges.push([node.whenTrue.pos, node.whenTrue.end]);
+      if (!CYRILLIC.test(no) && CYRILLIC.test(yes)) ranges.push([node.whenFalse.pos, node.whenFalse.end]);
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(ast);
+  return ranges;
 }
 
 function scanFile(file) {
   const rel = relative(ROOT, file);
   const src = readFileSync(file, "utf8");
   const candidates = [];
+  const localizedRanges = localizedEnglishRanges(src, file);
 
   // 1) JSX text nodes between > and <
   const jsxRe = />([^<>{}\n]{2,})</g;
@@ -96,6 +117,7 @@ function scanFile(file) {
   }
 
   for (const c of candidates) {
+    if (localizedRanges.some(([start, end]) => c.index >= start && c.index <= end)) continue;
     const text = c.text.replace(/\\n|\\t|&nbsp;|&mdash;|&amp;/g, " ").trim();
     if (!text) continue;
     if (CYRILLIC.test(text)) continue;

@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import EvidenceNote from "@/components/visuals/EvidenceNote";
 
 const layers = [
   {
@@ -141,6 +142,11 @@ const LayerArchitecture = () => {
             </motion.div>
           ))}
         </div>
+        <EvidenceNote
+          source="Матриця контенту та партнерська архітектура Feel Again"
+          method="Шари стратегії зіставлено з проєктними напрямами; перелік не свідчить про підписані домовленості"
+          confidence="Проєктний стан; фактичні інтеграції потребують окремого підтвердження"
+        />
       </div>
     </section>
   );

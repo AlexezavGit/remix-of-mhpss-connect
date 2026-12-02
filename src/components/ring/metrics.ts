@@ -1,6 +1,28 @@
 import { dashboardFeed, type FeedItem } from "@/data/dashboard-feed";
 
+const emptyMetric = (label: string): FeedItem => ({
+  group: "providers",
+  label,
+  value: "—",
+  hint: "Дані не підключено",
+  delta: "flat",
+  polarity: "neutral",
+  source: "Рольовий кабінет",
+});
+
 export function contextNumbers(pathname: string): FeedItem[] {
+  if (pathname.startsWith("/users/beneficiary")) {
+    return ["Статус реабілітації", "Кошторис", "Зміна симптоматики"].map(emptyMetric);
+  }
+  if (pathname.startsWith("/users/provider")) {
+    return ["Портфоліо", "Ранкінг", "Прогноз доходу", "Навантаження"].map(emptyMetric);
+  }
+  if (pathname.startsWith("/users/donor")) {
+    return ["Портфель", "Ефективність", "Прогноз", "Рекомендація"].map(emptyMetric);
+  }
+  if (pathname.startsWith("/users/auditor")) {
+    return ["Розбіжності", "Аномалії", "Стан джерел"].map(emptyMetric);
+  }
   const pick = (labels: string[]) =>
     labels.map((l) => dashboardFeed.find((d) => d.label.includes(l))).filter(Boolean) as FeedItem[];
   if (pathname.startsWith("/finance") || pathname.startsWith("/solutions/finance")) {

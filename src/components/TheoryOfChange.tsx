@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import EvidenceNote from "@/components/visuals/EvidenceNote";
 
 const steps = [
   { id: "input", label: "Ресурси", detail: "Blended Finance, SIBs/DIBs, P2P, крипто, EBRD, бюджет", color: "primary" },
@@ -78,6 +79,11 @@ const TheoryOfChange = () => {
             })}
           </div>
         </div>
+        <EvidenceNote
+          source="Програмна теорія змін Feel Again"
+          method="Ланцюг ресурси → діяльність → надання → результат → вплив; кожен перехід потребує окремого показника"
+          confidence="Сценарна модель; кількість сеансів не є доказом впливу на ВВП"
+        />
       </div>
     </section>
   );

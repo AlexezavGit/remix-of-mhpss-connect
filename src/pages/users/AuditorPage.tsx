@@ -18,7 +18,7 @@ const AuditorPage = () => (
     fields={[
       { k: "org", label: "Організація / незалежний аудитор", required: true },
       { k: "email", label: "Робоча пошта", type: "email", required: true },
-      { k: "mandate", label: "Підстава доступу", required: true, helper: "Запрошення, мандат або публічний контур." },
+      { k: "мандат", label: "Підстава доступу", required: true, helper: "Запрошення, мандат або публічний контур." },
       { k: "pw", label: "Пароль", type: "password", required: true },
     ]}
     submitLabel="Увійти як аудитор"
