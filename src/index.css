@@ -8,132 +8,131 @@
 /* Deep petrol-teal blueprint background + copper humanitarian puzzle accent + gold + blueprint teal lines */
 @layer base {
   :root {
-    --background: 187 80% 7%;
-    --foreground: 180 25% 94%;
+    --background: 188 38% 8%;
+    --foreground: 40 18% 92%;
 
-    --card: 189 73% 12%;
-    --card-foreground: 180 25% 94%;
+    --card: 187 30% 11%;
+    --card-foreground: 40 18% 92%;
 
-    --popover: 189 73% 12%;
-    --popover-foreground: 180 25% 94%;
+    --popover: 187 30% 11%;
+    --popover-foreground: 40 18% 92%;
 
-    --primary: 25 55% 51%;
-    --primary-foreground: 187 78% 7%;
+    --primary: 25 43% 56%;
+    --primary-foreground: 187 48% 9%;
 
-    --secondary: 189 50% 16%;
-    --secondary-foreground: 176 18% 80%;
+    --secondary: 187 22% 16%;
+    --secondary-foreground: 35 13% 77%;
 
-    --muted: 189 40% 14%;
-    --muted-foreground: 176 18% 65%;
+    --muted: 187 19% 15%;
+    --muted-foreground: 35 10% 65%;
 
-    --accent: 176 65% 54%;
-    --accent-foreground: 187 78% 7%;
+    --accent: 174 43% 55%;
+    --accent-foreground: 187 48% 9%;
 
-    --destructive: 7 75% 63%;
+    --destructive: 7 58% 60%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 176 65% 54% / 0.14;
-    --input: 189 50% 16%;
-    --ring: 25 55% 51%;
+    --border: 174 24% 62% / 0.16;
+    --input: 187 22% 18%;
+    --ring: 174 43% 55%;
 
-    --radius: 0.5rem;
+    --radius: 0.65rem;
 
-    --copper: 25 55% 51%;
-    --copper-bright: 29 75% 64%;
-    --gold: 30 54% 64%;
-    --gold-bright: 38 78% 70%;
-    --teal: 176 65% 54%;
-    --teal-foreground: 187 78% 7%;
-    --navy-deep: 187 85% 5%;
-    --navy-mid: 189 73% 12%;
-    --purple: 270 60% 60%;
-    --purple-foreground: 270 80% 92%;
-    --coral: 7 78% 62%;
-    --emerald: 152 65% 50%;
-    --emerald-foreground: 165 80% 92%;
+    --copper: 25 43% 56%;
+    --copper-bright: 29 54% 66%;
+    --gold: 32 39% 58%;
+    --gold-bright: 37 56% 70%;
+    --gold-foreground: 187 48% 9%;
+    --teal: 174 43% 55%;
+    --teal-foreground: 187 48% 9%;
+    --navy-deep: 188 42% 6%;
+    --navy-mid: 187 30% 11%;
+    --purple: 270 34% 65%;
+    --purple-foreground: 270 45% 92%;
+    --coral: 7 58% 65%;
+    --emerald: 152 40% 55%;
+    --emerald-foreground: 165 45% 92%;
+    --logo-surface: 0 0% 100%;
 
-    --cyan-glow: 176 75% 64%;
-    --cyan-dim: 176 40% 30%;
+    --cyan-glow: 176 52% 64%;
+    --cyan-dim: 176 30% 30%;
 
-    --gradient-copper: linear-gradient(135deg, hsl(25 55% 51%), hsl(29 75% 64%));
-    --gradient-teal: linear-gradient(135deg, hsl(176 65% 54%), hsl(176 70% 40%));
+    --gradient-copper: linear-gradient(135deg, hsl(var(--copper)), hsl(var(--copper-bright)));
+    --gradient-teal: linear-gradient(135deg, hsl(var(--accent)), hsl(176 40% 42%));
     --gradient-hero:
-      linear-gradient(180deg,
-        hsl(189 85% 6%) 0%,
-        hsl(187 80% 9%) 22%,
-        hsl(186 70% 14%) 48%,
-        hsl(28 55% 32%) 84%,
-        hsl(32 80% 48%) 100%);
-    --gradient-card: linear-gradient(135deg, hsl(189 73% 12%), hsl(189 60% 9%));
-    --gradient-text-hero: linear-gradient(135deg, hsl(176 75% 64%) 0%, hsl(30 54% 64%) 50%, hsl(25 55% 51%) 100%);
-    --gradient-blueprint: repeating-linear-gradient(0deg, transparent 0, transparent 39px, hsl(176 65% 54% / 0.06) 39px, hsl(176 65% 54% / 0.06) 40px),
-                          repeating-linear-gradient(90deg, transparent 0, transparent 39px, hsl(176 65% 54% / 0.06) 39px, hsl(176 65% 54% / 0.06) 40px);
-    --gradient-accent: linear-gradient(135deg, hsl(25 55% 51%), hsl(176 65% 54%));
+      radial-gradient(ellipse 70% 42% at 82% 0%, hsl(var(--accent) / 0.065), transparent 72%),
+      radial-gradient(ellipse 52% 35% at 4% 48%, hsl(var(--primary) / 0.035), transparent 75%),
+      linear-gradient(180deg, hsl(var(--background)), hsl(var(--navy-deep)));
+    --gradient-card: linear-gradient(145deg, hsl(var(--card)), hsl(var(--background)));
+    --gradient-text-hero: linear-gradient(110deg, hsl(var(--copper-bright)), hsl(var(--gold-bright)));
+    --gradient-blueprint: repeating-linear-gradient(0deg, transparent 0, transparent 39px, hsl(var(--accent) / 0.035) 39px, hsl(var(--accent) / 0.035) 40px),
+                          repeating-linear-gradient(90deg, transparent 0, transparent 39px, hsl(var(--accent) / 0.035) 39px, hsl(var(--accent) / 0.035) 40px);
+    --gradient-accent: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
 
-    --shadow-copper: 0 4px 30px -5px hsl(25 60% 40% / 0.35);
-    --shadow-teal: 0 4px 30px -5px hsl(176 65% 54% / 0.25);
-    --shadow-card: 0 8px 40px -10px hsl(187 80% 3% / 0.6);
-    --shadow-elevated: 0 20px 60px -15px hsl(187 80% 3% / 0.8);
+    --shadow-copper: 0 4px 24px -8px hsl(var(--primary) / 0.24);
+    --shadow-teal: 0 4px 24px -8px hsl(var(--accent) / 0.2);
+    --shadow-card: 0 12px 36px -22px hsl(var(--navy-deep) / 0.75);
+    --shadow-elevated: 0 24px 60px -32px hsl(var(--navy-deep) / 0.85);
 
     --font-display: 'Space Grotesk', sans-serif;
     --font-body: 'DM Sans', sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
   }
 
-  /* ── Light theme — same deep teal-to-copper, slightly warmer ── */
+  /* ── Light theme — warm paper with quiet teal and copper accents ── */
   [data-theme="light"] {
-    --background: 187 75% 9%;
-    --foreground: 40 35% 96%;
+    --background: 45 22% 96%;
+    --foreground: 188 38% 14%;
 
-    --card: 186 60% 14%;
-    --card-foreground: 40 35% 96%;
+    --card: 45 28% 99%;
+    --card-foreground: 188 38% 14%;
 
-    --popover: 186 60% 14%;
-    --popover-foreground: 40 35% 96%;
+    --popover: 45 28% 99%;
+    --popover-foreground: 188 38% 14%;
 
-    --primary: 25 70% 56%;
-    --primary-foreground: 187 78% 8%;
+    --primary: 25 48% 42%;
+    --primary-foreground: 45 28% 98%;
 
-    --secondary: 186 45% 22%;
-    --secondary-foreground: 40 30% 92%;
+    --secondary: 40 15% 90%;
+    --secondary-foreground: 188 23% 29%;
 
-    --muted: 186 38% 20%;
-    --muted-foreground: 40 25% 78%;
+    --muted: 40 13% 91%;
+    --muted-foreground: 188 12% 42%;
 
-    --accent: 176 60% 60%;
-    --accent-foreground: 187 78% 8%;
+    --accent: 174 48% 32%;
+    --accent-foreground: 45 28% 98%;
 
-    --destructive: 7 75% 60%;
-    --destructive-foreground: 40 35% 98%;
+    --destructive: 7 54% 48%;
+    --destructive-foreground: 45 28% 98%;
 
-    --border: 176 50% 60% / 0.22;
-    --input: 186 45% 22%;
-    --ring: 25 70% 56%;
+    --border: 188 22% 22% / 0.16;
+    --input: 40 15% 86%;
+    --ring: 174 48% 32%;
 
-    --gold: 32 80% 60%;
-    --gold-bright: 38 92% 70%;
-    --copper: 25 75% 54%;
-    --copper-bright: 29 88% 68%;
-    --navy-deep: 186 80% 6%;
-    --navy-mid: 186 60% 12%;
-    --coral: 7 82% 60%;
-    --emerald: 152 65% 50%;
+    --gold: 34 42% 48%;
+    --gold-bright: 34 48% 36%;
+    --gold-foreground: 45 28% 98%;
+    --copper: 25 48% 42%;
+    --copper-bright: 27 44% 38%;
+    --teal: 174 48% 32%;
+    --teal-foreground: 45 28% 98%;
+    --navy-deep: 45 20% 93%;
+    --navy-mid: 45 28% 99%;
+    --coral: 7 54% 49%;
+    --emerald: 152 43% 35%;
 
     --gradient-hero:
-      linear-gradient(180deg,
-        hsl(187 78% 8%) 0%,
-        hsl(186 70% 13%) 24%,
-        hsl(186 55% 20%) 52%,
-        hsl(28 58% 32%) 84%,
-        hsl(32 85% 50%) 100%);
-    --gradient-card: linear-gradient(135deg, hsl(186 60% 14%), hsl(186 50% 10%));
+      radial-gradient(ellipse 68% 40% at 82% 0%, hsl(var(--accent) / 0.055), transparent 72%),
+      radial-gradient(ellipse 50% 32% at 4% 48%, hsl(var(--primary) / 0.035), transparent 75%),
+      linear-gradient(180deg, hsl(var(--background)), hsl(var(--navy-deep)));
+    --gradient-card: linear-gradient(145deg, hsl(var(--card)), hsl(45 22% 97%));
     --gradient-blueprint:
-      repeating-linear-gradient(0deg, transparent 0, transparent 39px, hsl(176 60% 60% / 0.07) 39px, hsl(176 60% 60% / 0.07) 40px),
-      repeating-linear-gradient(90deg, transparent 0, transparent 39px, hsl(176 60% 60% / 0.07) 39px, hsl(176 60% 60% / 0.07) 40px);
-    --gradient-text-hero: linear-gradient(90deg, hsl(40 35% 98%) 0%, hsl(32 80% 64%) 55%, hsl(25 70% 50%) 100%);
+      repeating-linear-gradient(0deg, transparent 0, transparent 39px, hsl(var(--accent) / 0.04) 39px, hsl(var(--accent) / 0.04) 40px),
+      repeating-linear-gradient(90deg, transparent 0, transparent 39px, hsl(var(--accent) / 0.04) 39px, hsl(var(--accent) / 0.04) 40px);
+    --gradient-text-hero: linear-gradient(110deg, hsl(var(--copper-bright)), hsl(var(--gold-bright)));
 
-    --shadow-card: 0 6px 28px -10px hsl(186 70% 6% / 0.55);
-    --shadow-elevated: 0 18px 50px -14px hsl(186 70% 6% / 0.75);
+    --shadow-card: 0 12px 34px -24px hsl(188 38% 14% / 0.24);
+    --shadow-elevated: 0 22px 54px -30px hsl(188 38% 14% / 0.28);
   }
 }
 

@@ -83,6 +83,7 @@ export default {
         gold: {
           DEFAULT: "hsl(var(--gold))",
           bright: "hsl(var(--gold-bright))",
+          foreground: "hsl(var(--gold-foreground))",
         },
       },
       borderRadius: {

@@ -1,5 +1,6 @@
 import { ReactNode, useId, useState } from "react";
 import { ChevronDown } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
 import { useT } from "@/i18n";
 import type { VisualizationKind } from "@/lib/visualization-rules";
 import { VISUALIZATION_LABELS } from "@/lib/visualization-rules";
@@ -45,6 +46,7 @@ const VisualStory = ({
   const [open, setOpen] = useState(false);
   const detailsId = useId();
   const { lang } = useT();
+  const reduceMotion = useReducedMotion();
   const en = lang === "en";
   const confidence = confidenceCopy[evidence.confidence][lang];
 
@@ -63,14 +65,20 @@ const VisualStory = ({
           {decision && <p className="text-sm text-secondary-foreground leading-relaxed mt-2">{decision}</p>}
         </div>
 
-        <figure className="card-elevated p-4 sm:p-5 md:p-7 min-w-0 overflow-hidden">
+        <motion.figure
+          initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-40px" }}
+          transition={{ duration: 0.4 }}
+          className="card-elevated p-4 sm:p-5 md:p-7 min-w-0 overflow-hidden"
+        >
           <div className="min-w-0">{children}</div>
           <figcaption className="mt-5 pt-4 border-t border-border/60 grid gap-1 text-[11px] leading-relaxed text-muted-foreground">
             <span><strong className="text-foreground/80">{en ? "Source" : "Джерело"}:</strong> {evidence.source}</span>
             <span><strong className="text-foreground/80">{en ? "Method" : "Метод"}:</strong> {evidence.method}</span>
             <span><strong className="text-foreground/80">{en ? "Confidence" : "Впевненість"}:</strong> {confidence}</span>
           </figcaption>
-        </figure>
+        </motion.figure>
 
         {details && (
           <div className="mt-3">

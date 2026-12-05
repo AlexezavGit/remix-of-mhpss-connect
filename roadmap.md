@@ -12,3 +12,7 @@
 - [x] Give each cabinet a concise role-specific results preview and keep sign-in last.
 - [x] Clarify partner and demo visuals, evidence states and the footer constellation map.
 - [x] Verify Ukrainian checks, rule tests, desktop/mobile layouts and the main navigation flows.
+- [ ] Separate key figures from genuine visuals and remove decorative pseudo-charts.
+- [ ] Add meaningful interactive visuals for coverage, scenarios, diagnostic lenses and solution flows.
+- [ ] Calm the visual system and make light and dark themes genuinely distinct and readable.
+- [ ] Verify the updated visuals and themes on mobile and desktop, including reduced motion.

@@ -43,8 +43,8 @@ const QuestPaths = () => {
   return (
     <div
       aria-hidden
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
-      style={{ mixBlendMode: "screen", opacity: 0.35 }}
+      className="quest-paths pointer-events-none fixed inset-0 z-0 overflow-hidden"
+      style={{ opacity: 0.16 }}
     >
       <svg
         className="absolute top-0 left-0 w-full h-[1000vh]"

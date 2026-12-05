@@ -1,7 +1,10 @@
-import { ArrowDownRight, ArrowUpRight, Database, LockKeyhole, CircleHelp } from "lucide-react";
+import { Database, LockKeyhole, CircleHelp } from "lucide-react";
 import { useT } from "@/i18n";
 import VisualStory from "./VisualStory";
 import FlowSteps from "./FlowSteps";
+import CoverageGrid from "./CoverageGrid";
+import ScenarioBalance from "./ScenarioBalance";
+import MheiExplorer from "./MheiExplorer";
 
 const sourceRows = [
   { name: "НСЗУ · відкриті дані", en: "NHSU · open data", purpose: "Державне покриття й пакети послуг", purposeEn: "Public coverage and service packages", access: "Відкрите джерело", accessEn: "Open source" },
@@ -33,28 +36,11 @@ const DataStory = () => {
         title={en ? "The need is larger than verified coverage" : "Потреба більша за підтверджене покриття"}
         takeaway={en ? "Decision: close the coverage gap, not merely count activities." : "Для рішення: закривати розрив покриття, а не лише рахувати активності."}
         decision={en ? "The 38% coverage rate is a programme assumption, not an observed national statistic." : "38% покриття — припущення програми, а не спостережувана національна статистика."}
-        kind="horizontal-bars"
+        kind="unit-chart"
         evidence={evidence}
-        details={en ? "Read both bars on the same 0–100% scale. The absolute need (3.9 million people) and the coverage rate describe different units and are therefore not subtracted from one another." : "Обидві смуги читайте на одній шкалі 0–100%. Абсолютна потреба (3,9 млн осіб) і рівень покриття мають різні одиниці, тому їх не віднімають одне від одного."}
+        details={en ? "Each of the 100 cells represents one percentage point of the model: 38 covered and 62 uncovered. The absolute need (3.9 million people) remains a separate metric because it uses a different unit." : "Кожна зі 100 клітинок представляє один відсотковий пункт моделі: 38 охоплено й 62 не охоплено. Абсолютна потреба (3,9 млн осіб) залишається окремим показником, бо має іншу одиницю."}
       >
-        <div className="grid lg:grid-cols-[0.8fr_1.2fr] gap-6 items-center">
-          <div>
-            <div className="font-mono text-4xl md:text-5xl text-[hsl(var(--coral))]">{en ? "3.9M" : "3,9 млн"}</div>
-            <div className="font-display font-bold text-foreground mt-2">{en ? "people with a specialised-support need" : "людей потребують спеціалізованої допомоги"}</div>
-            <div className="text-xs text-muted-foreground mt-2">{en ? "WHO 2024 baseline · static value" : "Базовий рядок WHO 2024 · статичне значення"}</div>
-          </div>
-          <div className="space-y-5" role="img" aria-label={en ? "Modelled coverage 38 percent, gap 62 percent" : "Модельне покриття 38 відсотків, розрив 62 відсотки"}>
-            {[
-              { label: en ? "Modelled coverage" : "Модельне покриття", value: 38, cls: "bg-accent" },
-              { label: en ? "Uncovered share" : "Незакрита частина", value: 62, cls: "bg-[hsl(var(--coral))]" },
-            ].map((row) => (
-              <div key={row.label}>
-                <div className="flex justify-between gap-4 text-sm mb-2"><span className="text-secondary-foreground">{row.label}</span><strong className="font-mono text-foreground">{row.value}%</strong></div>
-                <div className="h-3 rounded-full bg-muted overflow-hidden"><div className={`h-full rounded-full ${row.cls}`} style={{ width: `${row.value}%` }} /></div>
-              </div>
-            ))}
-          </div>
-        </div>
+        <CoverageGrid />
       </VisualStory>
 
       <VisualStory
@@ -84,24 +70,11 @@ const DataStory = () => {
         eyebrow={en ? "03 · Scenarios" : "03 · Сценарії"}
         title={en ? "Compare decisions on one economic scale" : "Порівняння рішень на одній економічній шкалі"}
         takeaway={en ? "Decision: treat the fork as a planning range, not a forecast or guaranteed return." : "Для рішення: сприймати вилку як діапазон планування, а не прогноз чи гарантоване повернення."}
-        kind="horizontal-bars"
-        evidence={{ source: en ? "Content matrix, 22 August 2026" : "Матриця контенту, 22 серпня 2026", method: en ? "Two scenario estimates; shared maximum used only for bar lengths" : "Дві сценарні оцінки; спільний максимум використано лише для довжини смуг", confidence: "model" }}
+        kind="diverging-bars"
+        evidence={{ source: en ? "Content matrix, 22 August 2026" : "Матриця контенту, 22 серпня 2026", method: en ? "Two signed scenario estimates; shared zero and absolute maximum define bar lengths" : "Дві сценарні оцінки зі знаком; спільний нуль і абсолютний максимум визначають довжину смуг", confidence: "model" }}
         details={en ? "The values −$6.49bn and +$5.59bn come from the supplied content matrix. Their underlying formulas and base year are not included here, so no ROI or probability is calculated." : "Значення −6,49 та +5,59 млрд дол. наведені в наданій матриці контенту. Їхні формули й базовий рік тут відсутні, тому ROI та ймовірність не розраховуються."}
       >
-        <div className="grid md:grid-cols-2 gap-4">
-          <div className="rounded-lg border border-[hsl(var(--coral)/0.35)] p-5">
-            <div className="flex items-center gap-2 text-[hsl(var(--coral))]"><ArrowDownRight className="h-5 w-5" /><span className="font-mono text-2xl">−$6,49B</span></div>
-            <h3 className="font-display font-bold text-foreground mt-3">{en ? "Continued fragmentation" : "Продовження фрагментації"}</h3>
-            <p className="text-sm text-secondary-foreground mt-1">{en ? "Scenario estimate of adverse economic effect." : "Сценарна оцінка несприятливого економічного ефекту."}</p>
-            <div className="h-2 bg-muted rounded-full mt-4"><div className="h-full w-full bg-[hsl(var(--coral))] rounded-full" /></div>
-          </div>
-          <div className="rounded-lg border border-emerald/35 p-5">
-            <div className="flex items-center gap-2 text-emerald"><ArrowUpRight className="h-5 w-5" /><span className="font-mono text-2xl">+$5,59B</span></div>
-            <h3 className="font-display font-bold text-foreground mt-3">{en ? "Integration scenario" : "Сценарій інтеграції"}</h3>
-            <p className="text-sm text-secondary-foreground mt-1">{en ? "Scenario estimate of potential economic effect." : "Сценарна оцінка потенційного економічного ефекту."}</p>
-            <div className="h-2 bg-muted rounded-full mt-4"><div className="h-full bg-emerald rounded-full" style={{ width: "86%" }} /></div>
-          </div>
-        </div>
+        <ScenarioBalance />
       </VisualStory>
 
       <VisualStory
@@ -113,15 +86,7 @@ const DataStory = () => {
         evidence={{ source: en ? "MHEI v3 framework referenced in the supplied materials" : "Каркас MHEI v3, зазначений у наданих матеріалах", method: en ? "Five diagnostic lenses; weights and regional values are not supplied" : "П’ять діагностичних зрізів; ваги й регіональні значення не надані", confidence: "gap" }}
         details={en ? "A regional score cannot be calculated until denominators, dates, missing values, aggregation and sensitivity to weights are documented." : "Регіональний бал не можна обчислити, доки не задокументовано знаменники, дати, пропуски, агрегування та чутливість до ваг."}
       >
-        <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-2">
-          {(en ? ["Need and value", "Private practice", "Available and funded hours", "Veteran return", "Data comparability"] : ["Потреба й цінність", "Приватна практика", "Доступні й профінансовані години", "Повернення ветеранів", "Зіставність даних"]).map((label, index) => (
-            <div key={label} className="rounded-lg border border-border/70 bg-background/35 p-4">
-              <div className="font-mono text-xs text-accent mb-2">0{index + 1}</div>
-              <div className="font-display text-sm font-bold text-foreground leading-snug">{label}</div>
-              <div className="text-[11px] text-muted-foreground mt-3">{en ? "Value not calculated" : "Значення не розраховано"}</div>
-            </div>
-          ))}
-        </div>
+        <MheiExplorer />
       </VisualStory>
 
       <VisualStory

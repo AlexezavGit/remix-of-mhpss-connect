@@ -1,22 +1,23 @@
-import { ArrowDown, ArrowRight, GitBranch, ShieldCheck } from "lucide-react";
+import { ArrowDown, ArrowRight, ShieldCheck } from "lucide-react";
 import { useT } from "@/i18n";
 import VisualStory from "./VisualStory";
 import FlowSteps from "./FlowSteps";
+import BusMap from "./BusMap";
 
 const SolutionsStory = () => {
   const { lang } = useT();
   const en = lang === "en";
 
   const buses = en ? [
-    { n: "01", title: "Interoperability", product: "Digital Bus", text: "Connects humanitarian and public systems without replacing them.", status: "Code exists; EHR access is conditional", tone: "border-accent/40 text-accent" },
-    { n: "02", title: "Verification", product: "Humanitarian Scoring", text: "Turns a service event into evidence that can be independently checked.", status: "The 2.0% rate is not confirmed", tone: "border-emerald/40 text-emerald" },
-    { n: "03", title: "Payment", product: "Trust Bridge", text: "Releases funds only after the agreed service and financial checks.", status: "Model; no live payment pilot", tone: "border-primary/40 text-primary" },
-    { n: "04", title: "Blended finance", product: "MHEI · SIB", text: "Combines community, public, corporate and donor resources.", status: "Issuer and guarantee are proposed conditions", tone: "border-[hsl(var(--gold)/0.45)] text-[hsl(var(--gold-bright))]" },
+    { n: "01", title: "Interoperability", product: "Digital Bus", text: "Connects humanitarian and public systems without replacing them.", status: "Code exists; EHR access is conditional" },
+    { n: "02", title: "Verification", product: "Humanitarian Scoring", text: "Turns a service event into evidence that can be independently checked.", status: "The 2.0% rate is not confirmed" },
+    { n: "03", title: "Payment", product: "Trust Bridge", text: "Releases funds only after the agreed service and financial checks.", status: "Model; no live payment pilot" },
+    { n: "04", title: "Blended finance", product: "MHEI · SIB", text: "Combines community, public, corporate and donor resources.", status: "Issuer and guarantee are proposed conditions" },
   ] : [
-    { n: "01", title: "Інтероперабельність", product: "Digital Bus", text: "З’єднує гуманітарні й державні системи, не замінюючи їх.", status: "Код є; доступ до ЕСОЗ має умови", tone: "border-accent/40 text-accent" },
-    { n: "02", title: "Верифікація", product: "Humanitarian Scoring", text: "Перетворює подію послуги на доказ, який можна незалежно перевірити.", status: "Ставка 2,0% не підтверджена", tone: "border-emerald/40 text-emerald" },
-    { n: "03", title: "Платіж", product: "Trust Bridge", text: "Вивільняє кошти лише після погоджених перевірок послуги й фінансів.", status: "Модель; живого платіжного пілоту немає", tone: "border-primary/40 text-primary" },
-    { n: "04", title: "Змішане фінансування", product: "MHEI · SIB", text: "Поєднує ресурси громади, держави, бізнесу й донорів.", status: "Емітент і гарантія — запропоновані умови", tone: "border-[hsl(var(--gold)/0.45)] text-[hsl(var(--gold-bright))]" },
+    { n: "01", title: "Інтероперабельність", product: "Digital Bus", text: "З’єднує гуманітарні й державні системи, не замінюючи їх.", status: "Код є; доступ до ЕСОЗ має умови" },
+    { n: "02", title: "Верифікація", product: "Humanitarian Scoring", text: "Перетворює подію послуги на доказ, який можна незалежно перевірити.", status: "Ставка 2,0% не підтверджена" },
+    { n: "03", title: "Платіж", product: "Trust Bridge", text: "Вивільняє кошти лише після погоджених перевірок послуги й фінансів.", status: "Модель; живого платіжного пілоту немає" },
+    { n: "04", title: "Змішане фінансування", product: "MHEI · SIB", text: "Поєднує ресурси громади, держави, бізнесу й донорів.", status: "Емітент і гарантія — запропоновані умови" },
   ];
 
   return (
@@ -30,23 +31,7 @@ const SolutionsStory = () => {
         evidence={{ source: en ? "Content matrix §1, 22 August 2026" : "Матриця контенту, розділ 1, 22 серпня 2026", method: en ? "Functional decomposition of the programme into four connected buses" : "Функціональний розподіл програми на чотири з’єднані шини", confidence: "model" }}
         details={en ? "Commercial parameters are separated from readiness. MEAL/TPM SaaS €400–1,800/month, verification 2.0%, platform fee 7%→3%, and SIB 4.5%+3.5% are model parameters from the matrix, not verified live revenue." : "Комерційні параметри відокремлено від готовності. MEAL/TPM SaaS €400–1800 на місяць, верифікація 2,0%, платформна ставка 7%→3% і SIB 4,5%+3,5% — параметри моделі з матриці, а не підтверджений живий дохід."}
       >
-        <ol className="grid md:grid-cols-2 xl:grid-cols-4 gap-3">
-          {buses.map((bus, index) => (
-            <li key={bus.n} className="relative">
-              <div className={`h-full rounded-lg border bg-background/35 p-5 ${bus.tone}`}>
-                <div className="flex items-center justify-between gap-3"><span className="font-mono text-xs">{bus.n}</span><span className="font-mono text-[10px] text-muted-foreground text-right">{bus.product}</span></div>
-                <h3 className="font-display text-lg font-bold text-foreground mt-4">{bus.title}</h3>
-                <p className="text-sm text-secondary-foreground leading-relaxed mt-2">{bus.text}</p>
-                <p className="text-[11px] leading-relaxed text-muted-foreground border-t border-border/50 mt-4 pt-3">{bus.status}</p>
-              </div>
-              {index < buses.length - 1 && <ArrowRight className="hidden xl:block absolute top-1/2 -right-2.5 h-4 w-4 text-muted-foreground bg-card z-10" aria-hidden />}
-            </li>
-          ))}
-        </ol>
-        <div className="mt-4 rounded-lg border border-dashed border-accent/40 bg-accent/5 p-4 flex gap-3 items-start">
-          <GitBranch className="h-5 w-5 text-accent shrink-0 mt-0.5" aria-hidden />
-          <div><strong className="font-display text-foreground">Train-for-Care</strong><p className="text-sm text-secondary-foreground mt-1">{en ? "The cross-cutting line supplies all four buses with trained providers, verified competence, payees and corporate demand." : "Наскрізна лінія постачає всі чотири шини навченими фахівцями, перевіреною компетентністю, отримувачами платежів і корпоративним попитом."}</p></div>
-        </div>
+        <BusMap buses={buses} trainText={en ? "The cross-cutting line supplies all four buses with trained providers, verified competence, payees and corporate demand." : "Наскрізна лінія постачає всі чотири шини навченими фахівцями, перевіреною компетентністю, отримувачами платежів і корпоративним попитом."} />
       </VisualStory>
 
       <VisualStory
@@ -76,7 +61,7 @@ const SolutionsStory = () => {
         eyebrow={en ? "03 · AAP trigger" : "03 · AAP-тригер"}
         title={en ? "Feedback can pause the route, not just decorate a report" : "Зворотний зв’язок може зупинити маршрут, а не лише прикрасити звіт"}
         takeaway={en ? "Decision: give the affected person a visible way to question, pause or change the service route." : "Для рішення: дати людині, якої стосується допомога, видимий спосіб поставити під сумнів, призупинити або змінити маршрут послуги."}
-        kind="sequence"
+        kind="flow"
         evidence={{ source: en ? "AAP principle and the operational boundaries in the supplied loop brief" : "Принцип AAP та операційні межі з наданого циклічного брифу", method: en ? "Decision flow with human review; no automatic clinical referral" : "Схема рішення з перевіркою людиною; без автоматичного клінічного направлення", confidence: "model" }}
         details={en ? "Service confirmation, service acceptance, financial authorisation, settlement and clinical outcome are five different states. A complaint must not silently erase the underlying record." : "Підтвердження послуги, її приймання, фінансовий дозвіл, зарахування й клінічний результат — п’ять різних станів. Скарга не повинна непомітно стирати вихідний запис."}
       >
@@ -103,27 +88,19 @@ const SolutionsStory = () => {
         eyebrow={en ? "04 · Outcome KPIs" : "04 · KPI результату"}
         title={en ? "From service delivery to functioning" : "Від наданої послуги до функціонування"}
         takeaway={en ? "Decision: sessions are delivery evidence; completed recovery and functioning are the outcomes." : "Для рішення: сеанси — доказ надання послуги; завершене відновлення й функціонування — результат."}
-        kind="tree"
+        kind="flow"
         evidence={{ source: en ? "Feel Again outcome-metric rules" : "Правила показників результату Feel Again", method: en ? "Hierarchy separating delivery, clinical change and socioeconomic outcome" : "Ієрархія, що розділяє надання, клінічну зміну та соціально-економічний результат", confidence: "model" }}
         details={en ? "Do not infer GDP impact from session counts. Each arrow needs a defined cohort, denominator, observation period, time lag and confidence level." : "Не робіть висновок про вплив на ВВП із кількості сеансів. Кожна стрілка потребує визначеної когорти, знаменника, періоду спостереження, часового лагу та рівня впевненості."}
       >
-        <div className="grid md:grid-cols-3 gap-3">
-          {(en ? [
-            { n: "01", title: "Service accepted", items: "Verified session · accepted work · payment status", note: "Delivery evidence" },
-            { n: "02", title: "Recovery completed", items: "Course completion · symptom change · safety", note: "Clinical outcome" },
-            { n: "03", title: "Functioning restored", items: "Daily functioning · return to work · DALY estimate", note: "Socioeconomic outcome" },
-          ] : [
-            { n: "01", title: "Послугу прийнято", items: "Перевірений сеанс · прийнята робота · стан платежу", note: "Доказ надання" },
-            { n: "02", title: "Відновлення завершено", items: "Завершення курсу · зміна симптомів · безпека", note: "Клінічний результат" },
-            { n: "03", title: "Функціонування відновлено", items: "Щоденне функціонування · повернення до праці · оцінка DALY", note: "Соціально-економічний результат" },
-          ]).map((branch) => (
-            <div key={branch.n} className="rounded-lg border border-border/70 bg-background/35 p-5">
-              <div className="font-mono text-xs text-primary">{branch.n} · {branch.note}</div>
-              <h3 className="font-display text-lg font-bold text-foreground mt-3">{branch.title}</h3>
-              <p className="text-sm text-secondary-foreground mt-2">{branch.items}</p>
-            </div>
-          ))}
-        </div>
+        <FlowSteps steps={en ? [
+          { title: "Service accepted", text: "Verified session · accepted work · payment status", meta: "Delivery evidence", tone: "accent" },
+          { title: "Recovery completed", text: "Course completion · symptom change · safety", meta: "Clinical outcome", tone: "primary" },
+          { title: "Functioning restored", text: "Daily functioning · return to work · DALY estimate", meta: "Socioeconomic outcome", tone: "gold" },
+        ] : [
+          { title: "Послугу прийнято", text: "Перевірений сеанс · прийнята робота · стан платежу", meta: "Доказ надання", tone: "accent" },
+          { title: "Відновлення завершено", text: "Завершення курсу · зміна симптомів · безпека", meta: "Клінічний результат", tone: "primary" },
+          { title: "Функціонування відновлено", text: "Щоденне функціонування · повернення до праці · оцінка DALY", meta: "Соціально-економічний результат", tone: "gold" },
+        ]} />
       </VisualStory>
     </>
   );
