@@ -35,7 +35,7 @@ const BusMap = ({ buses, trainText }: { buses: BusItem[]; trainText: string }) =
                   <span className={`font-mono text-[10px] ${selectedState ? "text-accent" : "text-muted-foreground"}`}>{bus.n}</span>
                   <span className={`relative z-10 flex h-9 w-9 items-center justify-center rounded-full border ${selectedState ? "border-accent bg-accent text-accent-foreground" : "border-border bg-card text-secondary-foreground"}`}><Icon className="h-4 w-4" aria-hidden /></span>
                 </span>
-                <span className="block font-display text-sm sm:text-base font-bold text-foreground mt-3 leading-snug">{bus.title}</span>
+                <span lang={en ? "en" : "uk"} className="block font-display text-[13px] sm:text-base font-bold text-foreground mt-3 leading-snug hyphens-auto break-words">{bus.title}</span>
                 <span className="block font-mono text-[9px] text-muted-foreground mt-2 break-words">{bus.product}</span>
               </button>
               {index < buses.length - 1 && <ArrowRight className="hidden xl:block absolute -right-2.5 top-9 h-4 w-4 text-muted-foreground" aria-hidden />}

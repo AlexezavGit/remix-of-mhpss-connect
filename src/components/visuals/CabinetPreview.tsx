@@ -21,7 +21,7 @@ const CabinetPreview = ({ question, questionEn, metrics, resultUa, resultEn, rec
       title={en ? questionEn : question}
       takeaway={en ? resultEn : resultUa}
       decision={en ? recommendationEn : recommendationUa}
-      kind="status-table"
+      kind="data-gap"
       evidence={{ source: en ? "Role-specific interface specification; no personal data loaded" : "Специфікація рольового інтерфейсу; персональні дані не завантажено", method: en ? "Preview of the questions and outputs available after access is enabled" : "Попередній перегляд питань і результатів, доступних після відкриття доступу", confidence: "gap" }}
       details={en ? "Empty states are intentional. A missing denominator, a zero observation and an unavailable source will be labelled as three different states in the working cabinet." : "Порожні стани тут навмисні. Відсутній знаменник, нульове спостереження та недоступне джерело в робочому кабінеті матимуть три різні підписи."}
     >

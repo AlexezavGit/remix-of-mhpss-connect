@@ -32,7 +32,7 @@
     --destructive: 7 58% 60%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 174 24% 62% / 0.16;
+    --border: 174 18% 30%;
     --input: 187 22% 18%;
     --ring: 174 43% 55%;
 
@@ -105,7 +105,7 @@
     --destructive: 7 54% 48%;
     --destructive-foreground: 45 28% 98%;
 
-    --border: 188 22% 22% / 0.16;
+    --border: 188 14% 76%;
     --input: 40 15% 86%;
     --ring: 174 48% 32%;
 
@@ -147,7 +147,7 @@
     @apply text-foreground;
     font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
-    /* Full-page deep teal → copper gradient, fixed so it covers the entire scroll length. */
+    /* Quiet atmospheric wash, fixed so both themes remain calm over the full scroll length. */
     background: var(--gradient-hero);
     background-attachment: fixed;
     background-size: cover;

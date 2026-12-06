@@ -13,8 +13,10 @@ export type VisualizationKind =
   | "metric"
   | "status-table"
   | "horizontal-bars"
+  | "diverging-bars"
   | "line"
   | "stacked-bar"
+  | "unit-chart"
   | "sequence"
   | "flow"
   | "scatter"
@@ -31,6 +33,8 @@ export type VisualizationInput = {
   periods?: number;
   numericAxes?: number;
   sharesOfWhole?: boolean;
+  signedValues?: boolean;
+  unitCount?: number;
   comparableUnits?: boolean;
   complete?: boolean;
   geographyEssential?: boolean;
@@ -53,9 +57,11 @@ export function chooseVisualization(input: VisualizationInput): VisualizationKin
     case "trend":
       return (input.periods ?? 0) >= 2 ? "line" : "metric";
     case "composition":
-      return input.sharesOfWhole && (input.categories ?? 0) > 1 ? "stacked-bar" : "horizontal-bars";
+      if (!input.sharesOfWhole || (input.categories ?? 0) < 2) return "horizontal-bars";
+      return input.unitCount === 100 ? "unit-chart" : "stacked-bar";
     case "compare":
-      return (input.categories ?? 0) === 1 ? "metric" : "horizontal-bars";
+      if ((input.categories ?? 0) === 1) return "metric";
+      return input.signedValues ? "diverging-bars" : "horizontal-bars";
     case "geography":
       return input.geographyEssential ? "map" : "ranked-bars";
     case "hierarchy":
@@ -69,8 +75,10 @@ export const VISUALIZATION_LABELS: Record<VisualizationKind, { ua: string; en: s
   metric: { ua: "Ключовий показник", en: "Key metric" },
   "status-table": { ua: "Таблиця станів", en: "Status table" },
   "horizontal-bars": { ua: "Горизонтальні смуги", en: "Horizontal bars" },
+  "diverging-bars": { ua: "Смуги навколо нуля", en: "Diverging bars" },
   line: { ua: "Лінійний графік", en: "Line chart" },
   "stacked-bar": { ua: "Складена смуга", en: "Stacked bar" },
+  "unit-chart": { ua: "Сітка часток", en: "Unit chart" },
   sequence: { ua: "Секвенційна схема", en: "Sequence diagram" },
   flow: { ua: "Ланцюг причин і наслідків", en: "Cause-and-effect flow" },
   scatter: { ua: "Матриця двох оцінок", en: "Two-axis matrix" },

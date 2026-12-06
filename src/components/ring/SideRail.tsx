@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { List } from "lucide-react";
 import { usePageNavContext } from "@/context/PageNavContext";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 
@@ -61,9 +62,10 @@ const SideRail = () => {
       {/* Mobile button + drawer */}
       <button
         onClick={() => setOpen(true)}
-        className="md:hidden fixed left-3 bottom-4 z-40 px-3 h-9 rounded-full bg-background/90 backdrop-blur-md border border-foreground/15 font-mono uppercase tracking-[0.2em] text-[10px] text-foreground shadow-lg"
+        aria-label="Відкрити зміст сторінки"
+        className="md:hidden fixed right-3 bottom-4 z-40 h-10 w-10 inline-flex items-center justify-center rounded-full bg-background/90 backdrop-blur-md border border-foreground/15 text-foreground shadow-lg"
       >
-        ☰ Зміст
+        <List className="h-4 w-4" aria-hidden />
       </button>
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetContent side="left" className="w-[80vw] max-w-xs">

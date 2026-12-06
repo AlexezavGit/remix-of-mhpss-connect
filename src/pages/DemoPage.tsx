@@ -134,7 +134,7 @@ const DemoPage = () => {
               </div>
               <button
                 type="submit"
-                className="mt-5 w-full h-11 rounded-md bg-[hsl(var(--gold-bright))] text-background font-mono uppercase tracking-[0.22em] text-xs font-bold hover:opacity-90 transition-opacity"
+                className="mt-5 w-full h-11 rounded-md bg-[hsl(var(--gold-bright))] text-gold-foreground font-mono uppercase tracking-[0.22em] text-xs font-bold hover:opacity-90 transition-opacity"
               >
                 Підготувати запит →
               </button>

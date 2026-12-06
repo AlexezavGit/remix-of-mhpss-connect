@@ -20,7 +20,8 @@ const MethodologyPage = () => {
     ["Several statuses or sources", "Status table", "Type, access and freshness remain separate."],
     ["Categories on one scale", "Horizontal bars", "Labels stay readable and values are comparable."],
     ["Two or more time periods", "Line chart", "Time, not category order, drives the line."],
-    ["Parts of 100%", "One stacked bar", "The whole and units must be explicit."],
+    ["Parts of 100%", "100-unit grid or stacked bar", "Use cells for general readers; keep the whole and units explicit."],
+    ["Negative and positive scenarios", "Diverging bars", "A shared zero line preserves direction and magnitude."],
     ["Actors and handoffs", "Sequence diagram", "Shows who acts, when and what passes next."],
     ["Cause and effect", "Flow", "Each arrow remains a hypothesis until evidenced."],
     ["Two numeric decision axes", "Two-axis matrix", "Useful for impact versus feasibility."],
@@ -31,7 +32,8 @@ const MethodologyPage = () => {
     ["Кілька статусів або джерел", "Таблиця станів", "Тип, доступ і свіжість залишаються окремими."],
     ["Категорії на одній шкалі", "Горизонтальні смуги", "Підписи читабельні, значення зіставні."],
     ["Два або більше періоди", "Лінійний графік", "Лінію визначає час, а не порядок категорій."],
-    ["Частини 100%", "Одна складена смуга", "Ціле й одиниці мають бути явними."],
+    ["Частини 100%", "Сітка зі 100 одиниць або складена смуга", "Клітинки зрозумілі широкій аудиторії; ціле й одиниці мають бути явними."],
+    ["Від’ємні й додатні сценарії", "Смуги навколо нуля", "Спільна нульова лінія зберігає напрямок і величину."],
     ["Ролі та передача дій", "Секвенційна схема", "Показує хто, коли і що передає далі."],
     ["Причина й наслідок", "Ланцюг", "Кожна стрілка лишається гіпотезою до доказу."],
     ["Дві числові осі рішення", "Матриця двох оцінок", "Доречно для впливу та здійсненності."],
@@ -79,7 +81,7 @@ const MethodologyPage = () => {
         id="rules"
         eyebrow={en ? "02 · Rule set" : "02 · Набір правил"}
         title={en ? "Match the question to the simplest useful form" : "Питання — найпростішій корисній формі"}
-        takeaway={en ? "A diagram is justified only when it shortens reading or explains a relationship better than text." : "Діаграма виправдана лише тоді, коли скорочує читання або краще за текст пояснює взаємозв’язок."}
+        takeaway={en ? "A standalone number stays a labelled metric. A visual is justified only when it shortens reading or explains a relationship better than text." : "Окреме число залишається підписаним показником. Візуалізація виправдана лише тоді, коли скорочує читання або краще за текст пояснює взаємозв’язок."}
         kind="status-table"
         evidence={{ source: en ? "Canonical project rules" : "Канонічні проєктні правила", method: en ? "Goal and data-shape mapping with anti-patterns" : "Відповідність мети й структури даних із застереженнями", confidence: "verified" }}
       >

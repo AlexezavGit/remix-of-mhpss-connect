@@ -9,12 +9,12 @@ const SolutionsStory = () => {
   const en = lang === "en";
 
   const buses = en ? [
-    { n: "01", title: "Interoperability", product: "Digital Bus", text: "Connects humanitarian and public systems without replacing them.", status: "Code exists; EHR access is conditional" },
+    { n: "01", title: "Inter\u00adoperability", product: "Digital Bus", text: "Connects humanitarian and public systems without replacing them.", status: "Code exists; EHR access is conditional" },
     { n: "02", title: "Verification", product: "Humanitarian Scoring", text: "Turns a service event into evidence that can be independently checked.", status: "The 2.0% rate is not confirmed" },
     { n: "03", title: "Payment", product: "Trust Bridge", text: "Releases funds only after the agreed service and financial checks.", status: "Model; no live payment pilot" },
     { n: "04", title: "Blended finance", product: "MHEI · SIB", text: "Combines community, public, corporate and donor resources.", status: "Issuer and guarantee are proposed conditions" },
   ] : [
-    { n: "01", title: "Інтероперабельність", product: "Digital Bus", text: "З’єднує гуманітарні й державні системи, не замінюючи їх.", status: "Код є; доступ до ЕСОЗ має умови" },
+    { n: "01", title: "Інтеропера\u00adбельність", product: "Digital Bus", text: "З’єднує гуманітарні й державні системи, не замінюючи їх.", status: "Код є; доступ до ЕСОЗ має умови" },
     { n: "02", title: "Верифікація", product: "Humanitarian Scoring", text: "Перетворює подію послуги на доказ, який можна незалежно перевірити.", status: "Ставка 2,0% не підтверджена" },
     { n: "03", title: "Платіж", product: "Trust Bridge", text: "Вивільняє кошти лише після погоджених перевірок послуги й фінансів.", status: "Модель; живого платіжного пілоту немає" },
     { n: "04", title: "Змішане фінансування", product: "MHEI · SIB", text: "Поєднує ресурси громади, держави, бізнесу й донорів.", status: "Емітент і гарантія — запропоновані умови" },
@@ -89,7 +89,7 @@ const SolutionsStory = () => {
         title={en ? "From service delivery to functioning" : "Від наданої послуги до функціонування"}
         takeaway={en ? "Decision: sessions are delivery evidence; completed recovery and functioning are the outcomes." : "Для рішення: сеанси — доказ надання послуги; завершене відновлення й функціонування — результат."}
         kind="flow"
-        evidence={{ source: en ? "Feel Again outcome-metric rules" : "Правила показників результату Feel Again", method: en ? "Hierarchy separating delivery, clinical change and socioeconomic outcome" : "Ієрархія, що розділяє надання, клінічну зміну та соціально-економічний результат", confidence: "model" }}
+        evidence={{ source: en ? "Feel Again outcome-metric rules" : "Правила показників результату Feel Again", method: en ? "Sequence separating delivery, clinical change and socioeconomic outcome" : "Послідовність, що розділяє надання, клінічну зміну та соціально-економічний результат", confidence: "model" }}
         details={en ? "Do not infer GDP impact from session counts. Each arrow needs a defined cohort, denominator, observation period, time lag and confidence level." : "Не робіть висновок про вплив на ВВП із кількості сеансів. Кожна стрілка потребує визначеної когорти, знаменника, періоду спостереження, часового лагу та рівня впевненості."}
       >
         <FlowSteps steps={en ? [

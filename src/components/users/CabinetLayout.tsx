@@ -156,7 +156,7 @@ const CabinetLayout = ({ tag, title, lead, tone, journey, fields, submitLabel, n
 
             <button
               type="submit"
-              className={`mt-6 w-full h-11 rounded-md ${tone === "gold" ? "bg-[hsl(var(--gold-bright))]" : tone === "primary" ? "bg-primary" : "bg-accent"} text-background font-mono uppercase tracking-[0.22em] text-xs font-bold hover:opacity-90 transition-opacity`}
+              className={`mt-6 w-full h-11 rounded-md ${tone === "gold" ? "bg-[hsl(var(--gold-bright))] text-gold-foreground" : tone === "primary" ? "bg-primary text-primary-foreground" : "bg-accent text-accent-foreground"} font-mono uppercase tracking-[0.22em] text-xs font-bold hover:opacity-90 transition-opacity`}
             >
               {submitLabel}
             </button>
