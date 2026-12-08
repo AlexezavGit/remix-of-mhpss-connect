@@ -154,6 +154,8 @@
     background-repeat: no-repeat;
     background-color: hsl(var(--navy-deep));
     padding-top: 104px; /* clear the fixed ring (mobile: logo + dial + page menu) */
+    /* clear the always-visible bottom document rail */
+    padding-bottom: calc(var(--rail-edge) + 28px);
   }
 
   @media (min-width: 768px) { body { padding-top: 64px; } }
@@ -372,17 +374,18 @@
   /* ───────────────────────────────────────────────────────────── */
   /* GOLD METAL PLATES — for tags / kickers / chips                */
   /* ───────────────────────────────────────────────────────────── */
-  /* Flat gold plates — single tone, no 3D bevel, no shadow. */
+  /* Flat ochre plates — single tone, no 3D bevel, no shadow.
+     Ochre comes from the same token as the active menu-item name. */
   .plate-gold {
-    color: hsl(186 85% 10%);
-    background: hsl(38 85% 62%);
-    border: 1px solid hsl(32 70% 42%);
+    color: hsl(var(--gold-foreground));
+    background: hsl(var(--gold-bright));
+    border: 1px solid hsl(var(--gold-bright) / 0.65);
     letter-spacing: 0.12em;
   }
   .plate-gold-mini {
-    color: hsl(186 85% 10%);
-    background: hsl(38 85% 62%);
-    border: 1px solid hsl(32 70% 42%);
+    color: hsl(var(--gold-foreground));
+    background: hsl(var(--gold-bright));
+    border: 1px solid hsl(var(--gold-bright) / 0.65);
   }
 
   .stat-number {
@@ -406,5 +409,44 @@
   .tag-regulatory{ @apply tag-layer bg-coral/10   text-coral   border-coral/30; }
   .tag-gold {
     @apply inline-flex items-center px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase plate-gold;
+  }
+
+  /* ───────────────────────────────────────────────────────────── */
+  /* RAILS — one glass material, one edge thickness                */
+  /* ───────────────────────────────────────────────────────────── */
+  /* Persistent thickness of a rail edge: the width of the left
+     rail that stays on screen, and the height of the bottom rail. */
+  :root { --rail-edge: 34px; }
+
+  .glass-surface {
+    background: hsl(var(--background) / 0.72);
+    backdrop-filter: blur(14px) saturate(115%);
+    -webkit-backdrop-filter: blur(14px) saturate(115%);
+  }
+
+  /* Thin metal ring seen edge-on: hard hairlines, no rounding. */
+  .metal-ring-edge {
+    height: 2px;
+    border-radius: 0;
+    background: linear-gradient(90deg,
+      hsl(var(--gold-bright) / 0) 0%,
+      hsl(var(--gold-bright) / 0.55) 12%,
+      hsl(var(--gold-bright) / 0.95) 50%,
+      hsl(var(--gold-bright) / 0.55) 88%,
+      hsl(var(--gold-bright) / 0) 100%);
+    box-shadow:
+      0 1px 0 hsl(var(--background) / 0.9),
+      0 -1px 0 hsl(var(--gold-bright) / 0.22);
+  }
+
+  /* Drum ticks — driven by background-position so they slide with
+     the cylinder through the same transmission as the labels. */
+  .drum-ticks {
+    height: 6px;
+    background-image: repeating-linear-gradient(90deg,
+      hsl(var(--gold-bright) / 0.55) 0 1px,
+      transparent 1px 14px);
+    background-repeat: repeat-x;
+    background-position-y: top;
   }
 }

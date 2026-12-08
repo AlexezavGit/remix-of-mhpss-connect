@@ -76,14 +76,16 @@ const Consortium = () => {
           {partners.map((p) => (
             <div
               key={p.alt}
-              className="card-elevated p-6 flex items-center justify-center min-h-[120px] bg-background/60 border border-border hover:border-[hsl(var(--gold)/0.4)] transition-colors"
+              className="card-elevated p-4 flex items-center justify-center min-h-[168px] bg-background/60 border border-border hover:border-[hsl(var(--gold)/0.4)] transition-colors"
             >
-              <img
-                src={p.src}
-                alt={p.alt}
-                loading="lazy"
-                className="max-h-16 w-auto object-contain opacity-90 hover:opacity-100 transition-opacity"
-              />
+              <div className="w-full h-[136px] rounded-md bg-[hsl(var(--logo-surface))] flex items-center justify-center p-3">
+                <img
+                  src={p.src}
+                  alt={p.alt}
+                  loading="lazy"
+                  className="max-h-full max-w-full object-contain"
+                />
+              </div>
             </div>
           ))}
         </div>

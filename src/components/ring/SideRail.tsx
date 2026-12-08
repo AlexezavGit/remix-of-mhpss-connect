@@ -5,7 +5,10 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sh
 
 /**
  * SideRail — local in-page navigation.
- * Desktop: hidden behind the left edge as a thin notched strip; slides out on hover/focus.
+ *
+ * Desktop: a full-height glass rail on the left edge, the same material as
+ * the top panel. Only its edge (--rail-edge) stays on screen; on hover or
+ * focus the whole list slides out at once.
  * Mobile: a "Зміст" button opens the same list in a left drawer.
  */
 const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -14,6 +17,9 @@ const SideRail = () => {
   const { sections, activeId } = usePageNavContext();
   const [open, setOpen] = useState(false);
   if (sections.length === 0) return null;
+
+  const activeIndex = Math.max(0, sections.findIndex((s) => s.id === activeId));
+  const progress = sections.length > 1 ? activeIndex / (sections.length - 1) : 0;
 
   const list = (onPick?: () => void) => (
     <ol className="flex flex-col gap-1">
@@ -28,7 +34,7 @@ const SideRail = () => {
                   ? "text-[hsl(var(--gold-bright))] bg-[hsl(var(--gold-bright)/0.10)] border-[hsl(var(--gold-bright)/0.35)]"
                   : "text-foreground/65 hover:text-foreground border-transparent"}`}
             >
-              <span className="text-foreground/35 w-5 shrink-0">{String(i + 1).padStart(2, "0")}</span>
+              <span className="text-foreground/35 w-5 shrink-0 tabular-nums">{String(i + 1).padStart(2, "0")}</span>
               <span className="whitespace-nowrap">{s.label}</span>
             </button>
           </li>
@@ -39,23 +45,35 @@ const SideRail = () => {
 
   return (
     <>
-      {/* Desktop rail */}
+      {/* Desktop rail — full height, glass, slides out as one surface */}
       <nav
         aria-label="Розділи сторінки"
-        className="hidden md:flex group fixed left-0 top-1/2 -translate-y-1/2 z-40 items-center"
+        className="hidden md:flex group fixed left-0 top-0 bottom-0 z-40"
       >
-        <div className="-translate-x-[calc(100%-4px)] group-hover:translate-x-0 group-focus-within:translate-x-0 transition-transform duration-300 ease-out bg-background/90 backdrop-blur-md border border-l-0 border-foreground/10 rounded-r-md py-3 pl-2 pr-3 shadow-lg">
-          <div className="font-mono text-[9px] uppercase tracking-[0.28em] text-foreground/45 px-3 mb-2">Розділи</div>
-          {list()}
-        </div>
-        {/* Notched handle visible while hidden */}
-        <div aria-hidden className="absolute left-0 flex flex-col gap-[7px] py-2 pl-1 group-hover:opacity-0 transition-opacity">
-          {sections.map((s) => (
-            <span
-              key={s.id}
-              className={`block h-px ${activeId === s.id ? "w-5 bg-[hsl(var(--gold-bright))]" : "w-3 bg-foreground/40"}`}
-            />
-          ))}
+        <div className="relative glass-surface h-full w-[var(--rail-edge)] border-r border-foreground/10 overflow-hidden transition-[width] duration-300 ease-out group-hover:w-[252px] group-focus-within:w-[252px]">
+          {/* Full list, clipped by the rail width until hovered */}
+          <div className="w-[252px] h-full pl-1.5 pr-3 pt-3 pb-2 flex flex-col">
+            <div className="font-mono text-[9px] uppercase tracking-[0.28em] text-foreground/45 px-3 mb-2">
+              Розділи
+            </div>
+            <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar">{list()}</div>
+          </div>
+
+          {/* Persistent edge: vertical label + position of the active section */}
+          <div
+            aria-hidden
+            className="absolute inset-y-0 left-0 w-[var(--rail-edge)] flex flex-col items-center gap-2 py-3 pointer-events-none transition-opacity duration-200 group-hover:opacity-0 group-focus-within:opacity-0"
+          >
+            <span className="font-mono text-[8px] uppercase tracking-[0.3em] text-foreground/45 [writing-mode:vertical-rl]">
+              Розділи
+            </span>
+            <span className="relative w-px flex-1 bg-foreground/12">
+              <span
+                className="absolute left-1/2 -translate-x-1/2 w-[3px] h-6 rounded-full bg-[hsl(var(--gold-bright))]"
+                style={{ top: `calc(${Math.round(progress * 100)}% - 12px)` }}
+              />
+            </span>
+          </div>
         </div>
       </nav>
 
@@ -63,7 +81,7 @@ const SideRail = () => {
       <button
         onClick={() => setOpen(true)}
         aria-label="Відкрити зміст сторінки"
-        className="md:hidden fixed right-3 bottom-4 z-40 h-10 w-10 inline-flex items-center justify-center rounded-full bg-background/90 backdrop-blur-md border border-foreground/15 text-foreground shadow-lg"
+        className="md:hidden fixed right-3 bottom-[calc(var(--rail-edge)_+_12px)] z-40 h-10 w-10 inline-flex items-center justify-center rounded-full glass-surface border border-foreground/15 text-foreground shadow-lg"
       >
         <List className="h-4 w-4" aria-hidden />
       </button>

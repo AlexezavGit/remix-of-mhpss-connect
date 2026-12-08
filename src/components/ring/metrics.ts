@@ -53,3 +53,24 @@ export function shortCaption(label: string): string {
   const hit = SHORT.find(([k]) => label.includes(k));
   return hit ? hit[1] : label.split("·")[0].split("(")[0].trim().split(" ").slice(0, 2).join(" ");
 }
+
+/** Narrowest caption set — used below the `sm` breakpoint so the number row
+ *  always fits on a single line, whatever the screen width. */
+const TINY: [string, string][] = [
+  ["Потреба", "Потреба"],
+  ["Спроможність", "Спроможн."],
+  ["Втрати ВВП", "ВВП"],
+  ["Розрив", "Розрив"],
+  ["Бюджет", "Бюджет"],
+  ["Локалізація", "Локал."],
+  ["Завершення", "Заверш."],
+  ["Повернення", "Поверн."],
+  ["Тіньова практика", "Тіньова"],
+  ["Платформи", "Платф."],
+];
+
+export function tinyCaption(label: string): string {
+  const short = shortCaption(label);
+  const hit = TINY.find(([k]) => short.includes(k));
+  return hit ? hit[1] : short;
+}

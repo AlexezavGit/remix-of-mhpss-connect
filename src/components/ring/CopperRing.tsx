@@ -85,10 +85,21 @@ const CopperRing = () => {
     >
       <div className="absolute inset-0 pointer-events-none horizon-wash bg-background/70 backdrop-blur-md border-b border-foreground/5" />
 
-      <div className="relative max-w-[1440px] mx-auto px-4 sm:px-8 pt-1.5 pb-1.5 pointer-events-auto">
-        {/* Row 1 — Global nav (unified height ~34px, unified font-mono 11px) */}
-        <div className="flex flex-wrap md:flex-nowrap items-center justify-between gap-x-4 md:h-[40px]">
-          <Link to="/" className="order-1 flex items-center gap-2 group shrink-0 h-[34px]">
+      {/* Full-bleed drum: it spans the whole screen edge to edge, so items
+          slide out past the viewport instead of stopping at a column edge. */}
+      <div className="absolute inset-x-0 top-[38px] md:top-0 h-[44px] md:h-[40px] z-0 pointer-events-none">
+        <div className="pointer-events-auto">
+          <CylinderDial
+            items={MENU.map((m) => ({ id: m.id, label: m.label[lang] }))}
+            activeIndex={MENU.findIndex((m) => m.to && pathname.startsWith(m.to))}
+            onSelect={(i, tapped) => { if (tapped || !MENU[i].href) openMenu(MENU[i]); }}
+          />
+        </div>
+      </div>
+
+      <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 pt-1.5 pb-1.5 pointer-events-none">
+        <div className="flex items-center justify-between gap-x-4 h-[34px] md:h-[40px]">
+          <Link to="/" className="pointer-events-auto flex items-center gap-2 group shrink-0 h-[34px]">
             <img
               src={theme === "light" ? logoDark : logoLight}
               alt="Feel Again"
@@ -99,20 +110,15 @@ const CopperRing = () => {
             </span>
           </Link>
 
-          <div className="order-3 md:order-2 basis-full md:basis-auto md:flex-1 min-w-0 -mx-4 md:mx-0 border-t border-foreground/5 md:border-0">
-            <CylinderDial
-              items={MENU.map((m) => ({ id: m.id, label: m.label[lang] }))}
-              activeIndex={MENU.findIndex((m) => m.to && pathname.startsWith(m.to))}
-              onSelect={(i, tapped) => { if (tapped || !MENU[i].href) openMenu(MENU[i]); }}
-            />
-          </div>
-
-          <div className="order-2 md:order-3 flex items-center gap-1 shrink-0 h-[34px]">
+          <div className="pointer-events-auto flex items-center gap-1 shrink-0 h-[34px]">
             <QuickLogin />
             <LanguageToggle />
             <ThemeToggle />
           </div>
         </div>
+
+        {/* Space reserved for the drum row on narrow screens */}
+        <div className="h-[44px] md:hidden" aria-hidden />
 
         {/* Notched ruler — unified separator */}
         <TickScale className="mt-0.5" />
