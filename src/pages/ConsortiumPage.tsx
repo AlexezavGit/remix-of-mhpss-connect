@@ -118,7 +118,7 @@ const ConsortiumPage = () => {
           </div>
 
           <div className="card-elevated overflow-hidden">
-            <div className="hidden md:grid grid-cols-[minmax(180px,1.2fr)_minmax(140px,1fr)_minmax(220px,1.6fr)_minmax(200px,1.4fr)] gap-4 px-5 py-3 border-b border-border/60 font-mono text-[9.5px] uppercase tracking-[0.22em] text-foreground/50">
+            <div className="hidden md:grid grid-cols-[minmax(240px,1.3fr)_minmax(140px,1fr)_minmax(220px,1.6fr)_minmax(200px,1.4fr)] gap-4 px-5 py-3 border-b border-border/60 font-mono text-[9.5px] uppercase tracking-[0.22em] text-foreground/50">
               <div>Партнер</div>
               <div>Домен</div>
               <div>Зона відповідальності</div>
@@ -131,10 +131,10 @@ const ConsortiumPage = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.04 }}
-                className="grid grid-cols-1 md:grid-cols-[minmax(180px,1.2fr)_minmax(140px,1fr)_minmax(220px,1.6fr)_minmax(200px,1.4fr)] gap-4 px-5 py-5 border-b border-border/30 last:border-0 hover:bg-[hsl(var(--gold-bright)/0.03)] transition-colors"
+                className="grid grid-cols-1 md:grid-cols-[minmax(240px,1.3fr)_minmax(140px,1fr)_minmax(220px,1.6fr)_minmax(200px,1.4fr)] gap-4 px-5 py-5 border-b border-border/30 last:border-0 hover:bg-[hsl(var(--gold-bright)/0.03)] transition-colors"
               >
-                <div className="flex items-center gap-3">
-                  <div className="shrink-0 h-14 w-28 bg-[hsl(var(--logo-surface))] rounded-md flex items-center justify-center p-2 border border-border">
+                <div className="flex flex-col items-start gap-2">
+                  <div className="h-24 w-full max-w-[260px] bg-[hsl(var(--logo-surface))] rounded-md flex items-center justify-center p-2 border border-border">
                     <img src={p.logo} alt={p.name} loading="lazy" className="max-h-full max-w-full object-contain" />
                   </div>
                   <div className="font-display text-sm font-bold text-foreground">{p.name}</div>

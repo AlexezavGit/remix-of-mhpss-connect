@@ -78,7 +78,7 @@ const Consortium = () => {
               key={p.alt}
               className="card-elevated p-4 flex items-center justify-center min-h-[168px] bg-background/60 border border-border hover:border-[hsl(var(--gold)/0.4)] transition-colors"
             >
-              <div className="w-full h-[136px] rounded-md bg-[hsl(var(--logo-surface))] flex items-center justify-center p-3">
+              <div className="w-full h-[136px] rounded-md bg-[hsl(var(--logo-surface))] flex items-center justify-center p-2">
                 <img
                   src={p.src}
                   alt={p.alt}
